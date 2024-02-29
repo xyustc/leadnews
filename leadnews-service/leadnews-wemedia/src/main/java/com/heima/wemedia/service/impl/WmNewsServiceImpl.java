@@ -340,5 +340,29 @@ public class WmNewsServiceImpl  extends ServiceImpl<WmNewsMapper, WmNews> implem
         return ResponseResult.okResult(AppHttpCodeEnum.SUCCESS);
     }
 
+    /**
+     * 根据id查看文章详情
+     * @param id  文章id
+     * @return  文章信息
+     */
+    @Override
+    public ResponseResult findWmNewsById(Integer id) {
+        //1.检查参数
+        if(id == null){
+            return ResponseResult.errorResult(AppHttpCodeEnum.PARAM_INVALID, "文章id不可缺少");
+        }
+
+        //检查文章是否存在
+        WmNews wmNews = getById(id);
+        if(wmNews == null){
+            return ResponseResult.errorResult(AppHttpCodeEnum.DATA_NOT_EXIST, "文章不存在");
+        }
+
+        //2.返回结果
+        ResponseResult responseResult = new ResponseResult();
+        responseResult.setData(wmNews);
+        return responseResult;
+    }
+
 
 }

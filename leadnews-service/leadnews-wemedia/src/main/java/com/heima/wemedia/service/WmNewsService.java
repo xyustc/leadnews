@@ -36,4 +36,11 @@ public interface WmNewsService extends IService<WmNews> {
      * @return  上下架结果
      */
     ResponseResult downOrUp(WmNewsDto dto);
+
+    /**
+     * 根据id查询文章
+     * @param id    文章id
+     * @return  文章信息
+     */
+    ResponseResult findWmNewsById(Integer id);
 }

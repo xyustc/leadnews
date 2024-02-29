@@ -63,4 +63,15 @@ public class WmNewsController {
         return wmNewsService.downOrUp(dto);
     }
 
+    /**
+     * 根据id查看文章详情
+     * @param id  文章id
+     * @return  文章信息
+     */
+    @GetMapping("/one/{id}")
+    @ApiOperation("根据id查看文章详情")
+    public ResponseResult findWmNewsById(@PathVariable("id") Integer id){
+        return wmNewsService.findWmNewsById(id);
+    }
+
 }
