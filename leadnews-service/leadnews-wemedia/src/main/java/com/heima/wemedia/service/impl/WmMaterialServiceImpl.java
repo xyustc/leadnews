@@ -110,14 +110,22 @@ public class WmMaterialServiceImpl extends ServiceImpl<WmMaterialMapper, WmMater
     public ResponseResult delPicture(Integer id) {
         //1.检查参数
         if(id == null){
-            return ResponseResult.errorResult(AppHttpCodeEnum.PARAM_INVALID);
+            return ResponseResult.errorResult(AppHttpCodeEnum.PARAM_INVALID, "id为空");
         }
 
-        //2.删除素材
-        removeById(id);
-
-        //3.返回结果
-        return ResponseResult.okResult(AppHttpCodeEnum.SUCCESS);
+        // 检查素材是否存在
+        WmMaterial wmMaterial = getById(id);
+        if(wmMaterial == null){
+            return ResponseResult.errorResult(AppHttpCodeEnum.DATA_NOT_EXIST);
+        }
+        //2.删除素材，抛出删除失败的异常
+        if (removeById(id)) {
+            // 删除图片
+            return ResponseResult.okResult(AppHttpCodeEnum.SUCCESS);
+        } else {
+            // 删除失败
+            return ResponseResult.errorResult(AppHttpCodeEnum.PARAM_INVALID, "删除失败");
+        }
     }
 
     /**
