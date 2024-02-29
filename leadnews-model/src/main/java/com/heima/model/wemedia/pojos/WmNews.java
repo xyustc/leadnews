@@ -120,8 +120,11 @@ public class WmNews implements Serializable {
     //状态枚举类，Alias注解是为了在mybatis中使用枚举
     @Alias("WmNewsStatus")
     public enum Status{
+        //草稿,提交,审核失败,人工审核,人工审核通过,审核通过,已发布
         NORMAL((short)0),SUBMIT((short)1),FAIL((short)2),ADMIN_AUTH((short)3),ADMIN_SUCCESS((short)4),SUCCESS((short)8),PUBLISHED((short)9);
+        //状态码
         short code;
+        //构造方法
         Status(short code){
             this.code = code;
         }
