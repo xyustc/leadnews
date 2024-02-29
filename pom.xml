@@ -9,13 +9,14 @@
     <packaging>pom</packaging>
     <version>1.0-SNAPSHOT</version>
     <modules>
-        <module>heima-leadnews-common</module>
-        <module>heima-leadnews-utils</module>
-        <module>heima-leadnews-model</module>
-        <module>heima-leadnews-feign-api</module>
-        <module>heima-leadnews-service</module>
-        <module>heima-leadnews-gateway</module>
-        <module>heima-leadnews-test</module>
+        <module>leadnews-common</module>
+        <module>leadnews-utils</module>
+        <module>leadnews-model</module>
+        <module>leadnews-feign-api</module>
+        <module>leadnews-service</module>
+        <module>leadnews-gateway</module>
+        <module>leadnews-test</module>
+        <module>leadnews-basic</module>
     </modules>
 
     <!-- 继承Spring boot工程 -->
@@ -68,12 +69,12 @@
         <xxl.job.version>2.2.0-SNAPSHOT</xxl.job.version>
     </properties>
     <dependencies>
-        <!--日志处理包-->
+<!--        日志处理包-->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-log4j2</artifactId>
         </dependency>
-        <!-- lombok -->
+<!--         lombok -->
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
@@ -86,22 +87,22 @@
         <dependencies>
             <!--内部依赖工程-->
             <dependency>
-                <artifactId>heima-leadnews-feign-api</artifactId>
+                <artifactId>leadnews-feign-api</artifactId>
                 <groupId>com.heima</groupId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <artifactId>heima-leadnews-common</artifactId>
+                <artifactId>leadnews-common</artifactId>
                 <groupId>com.heima</groupId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <artifactId>heima-leadnews-model</artifactId>
+                <artifactId>leadnews-model</artifactId>
                 <groupId>com.heima</groupId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <artifactId>heima-leadnews-utils</artifactId>
+                <artifactId>leadnews-utils</artifactId>
                 <groupId>com.heima</groupId>
                 <version>${project.version}</version>
             </dependency>
