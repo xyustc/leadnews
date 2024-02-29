@@ -114,6 +114,9 @@ public class WmNews implements Serializable {
     @TableField("images")
     private String images;
 
+    /**
+     * 是否上下架
+     */
     @TableField("enable")
     private Short enable;
 

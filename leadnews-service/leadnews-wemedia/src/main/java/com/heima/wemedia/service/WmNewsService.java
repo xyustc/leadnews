@@ -23,4 +23,17 @@ public interface WmNewsService extends IService<WmNews> {
      */
     public ResponseResult submitNews(WmNewsDto dto);
 
+    /**
+     * 删除文章
+     * @param id  文章id
+     * @return  删除结果
+     */
+    ResponseResult delNews(Integer id);
+
+    /**
+     * 文章上下架
+     * @param dto   上下架条件
+     * @return  上下架结果
+     */
+    ResponseResult downOrUp(WmNewsDto dto);
 }
