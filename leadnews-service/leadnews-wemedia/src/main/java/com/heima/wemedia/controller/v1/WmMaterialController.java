@@ -6,10 +6,7 @@ import com.heima.wemedia.service.WmMaterialService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 @RestController
@@ -40,6 +37,39 @@ public class WmMaterialController {
     @PostMapping("/list")
     public ResponseResult findList(@RequestBody WmMaterialDto dto){
         return wmMaterialService.findList(dto);
+    }
+
+    /**
+     * 删除素材
+     * @param id   删除条件
+     * @return  删除结果
+     */
+    @ApiOperation("删除素材")
+    @GetMapping("/del_picture/{id}")
+    public ResponseResult delPicture(@PathVariable("id") Integer id){
+        return wmMaterialService.delPicture(id);
+    }
+
+    /**
+     * 收藏素材
+     * @param id   收藏条件
+     * @return  收藏结果
+     */
+    @ApiOperation("收藏素材")
+    @GetMapping("/collect/{id}")
+    public ResponseResult collectMaterial(@PathVariable("id") Integer id){
+        return wmMaterialService.collectMaterial(id);
+    }
+
+    /**
+     * 取消收藏素材
+     * @param id   取消收藏条件
+     * @return  取消收藏结果
+     */
+    @ApiOperation("取消收藏素材")
+    @GetMapping("/cancel_collect/{id}")
+    public ResponseResult cancelCollectMaterial(@PathVariable("id") Integer id){
+        return wmMaterialService.cancelCollectMaterial(id);
     }
 
 }

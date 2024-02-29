@@ -100,4 +100,75 @@ public class WmMaterialServiceImpl extends ServiceImpl<WmMaterialMapper, WmMater
         responseResult.setData(page.getRecords());
         return responseResult;
     }
+
+    /**
+     * 删除素材
+     * @param id
+     * @return
+     */
+    @Override
+    public ResponseResult delPicture(Integer id) {
+        //1.检查参数
+        if(id == null){
+            return ResponseResult.errorResult(AppHttpCodeEnum.PARAM_INVALID);
+        }
+
+        //2.删除素材
+        removeById(id);
+
+        //3.返回结果
+        return ResponseResult.okResult(AppHttpCodeEnum.SUCCESS);
+    }
+
+    /**
+     * 收藏素材
+     * @param id    收藏条件
+     * @return  收藏结果
+     */
+    @Override
+    public ResponseResult collectMaterial(Integer id) {
+        //1.检查参数
+        if(id == null){
+            return ResponseResult.errorResult(AppHttpCodeEnum.PARAM_INVALID);
+        }
+
+        //2.查询素材
+        WmMaterial wmMaterial = getById(id);
+        if(wmMaterial == null){
+            return ResponseResult.errorResult(AppHttpCodeEnum.DATA_NOT_EXIST);
+        }
+
+        //3.修改素材
+        wmMaterial.setIsCollection((short) 1);
+        updateById(wmMaterial);
+
+        //4.返回结果
+        return ResponseResult.okResult(AppHttpCodeEnum.SUCCESS);
+    }
+
+    /**
+     * 取消收藏素材
+     * @param id    取消收藏条件
+     * @return  取消收藏结果
+     */
+    @Override
+    public ResponseResult cancelCollectMaterial(Integer id) {
+        //1.检查参数
+        if(id == null){
+            return ResponseResult.errorResult(AppHttpCodeEnum.PARAM_INVALID);
+        }
+
+        //2.查询素材
+        WmMaterial wmMaterial = getById(id);
+        if(wmMaterial == null){
+            return ResponseResult.errorResult(AppHttpCodeEnum.DATA_NOT_EXIST);
+        }
+
+        //3.修改素材
+        wmMaterial.setIsCollection((short) 0);
+        updateById(wmMaterial);
+
+        //4.返回结果
+        return ResponseResult.okResult(AppHttpCodeEnum.SUCCESS);
+    }
 }
