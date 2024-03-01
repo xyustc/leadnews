@@ -20,6 +20,16 @@ import java.io.Serializable;
 @TableName("ap_article_config")
 public class ApArticleConfig implements Serializable {
 
+
+    public ApArticleConfig(Long articleId){
+        this.articleId = articleId;
+        this.isComment = true;
+        this.isForward = true;
+        this.isDelete = false;
+        this.isDown = false;
+    }
+
+    //IdType.ID_WORKER 表示使用雪花算法生成全局唯一的分布式主键。
     @TableId(value = "id",type = IdType.ID_WORKER)
     private Long id;
 
