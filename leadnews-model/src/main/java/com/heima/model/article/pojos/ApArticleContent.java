@@ -12,8 +12,8 @@ import java.io.Serializable;
 @TableName("ap_article_content")
 public class ApArticleContent implements Serializable {
 
-    //IdType.ID_WORKER 表示使用雪花算法生成全局唯一的分布式主键。
-    @TableId(value = "id",type = IdType.ID_WORKER)
+    //IdType.ASSIGN 表示使用雪花算法生成全局唯一的分布式主键。
+    @TableId(value = "id",type = IdType.ASSIGN_ID)
     private Long id;
 
     /**

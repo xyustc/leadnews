@@ -29,8 +29,8 @@ public class ApArticleConfig implements Serializable {
         this.isDown = false;
     }
 
-    //IdType.ID_WORKER 表示使用雪花算法生成全局唯一的分布式主键。
-    @TableId(value = "id",type = IdType.ID_WORKER)
+    //IdType.ASSIGN 表示使用雪花算法生成全局唯一的分布式主键。
+    @TableId(value = "id",type = IdType.ASSIGN_ID)
     private Long id;
 
     /**
