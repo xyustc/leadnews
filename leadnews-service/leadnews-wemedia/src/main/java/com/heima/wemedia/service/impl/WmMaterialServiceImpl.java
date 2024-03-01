@@ -66,11 +66,12 @@ public class WmMaterialServiceImpl extends ServiceImpl<WmMaterialMapper, WmMater
 
     /**
      * 素材列表查询
-     * @param dto
-     * @return
+     * @param dto   查询条件
+     * @return  素材列表
      */
     @Override
     public ResponseResult findList(WmMaterialDto dto) {
+
 
         //1.检查参数
         dto.checkParam();
@@ -83,8 +84,6 @@ public class WmMaterialServiceImpl extends ServiceImpl<WmMaterialMapper, WmMater
             lambdaQueryWrapper.eq(WmMaterial::getIsCollection,dto.getIsCollection());
         }
 
-
-        System.out.println(WmThreadLocalUtil.getUser().getId());
 
         //按照用户查询
         lambdaQueryWrapper.eq(WmMaterial::getUserId, WmThreadLocalUtil.getUser().getId());

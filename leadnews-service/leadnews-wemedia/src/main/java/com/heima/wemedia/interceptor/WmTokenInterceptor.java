@@ -13,6 +13,9 @@ import java.util.Optional;
 
 @Slf4j
 public class WmTokenInterceptor implements HandlerInterceptor {
+
+
+
     /**
      * 得到header中的信息,如果有就存入threadlocal中
      * @param request   请求
@@ -23,10 +26,11 @@ public class WmTokenInterceptor implements HandlerInterceptor {
      */
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
+        // TODO: 更改为动态获取userID
         //得到header中的信息,如果有就存入threadlocal中
-        String userId = request.getHeader("userId");
-        // 这种简单场景可以使用if (value != null) {} else {}，但是更推荐使用Optional，java8引入的更安全处理空指针的方式
-        Optional<String> optional = Optional.ofNullable(userId);
+//        String userId = request.getHeader("userId");
+//        // 这种简单场景可以使用if (value != null) {} else {}，但是更推荐使用Optional，java8引入的更安全处理空指针的方式
+//        Optional<String> optional = Optional.ofNullable(userId);
 //        if(optional.isPresent()){
 //            //把用户id存入threadlocal中
 //            WmUser wmUser = new WmUser();
@@ -35,13 +39,16 @@ public class WmTokenInterceptor implements HandlerInterceptor {
 //            log.info("wmTokenFilter设置用户信息到threadlocal中...");
 //        }
         // 流式编程
-        optional.ifPresent(id -> {
-            WmUser wmUser = new WmUser();
-            wmUser.setId(Integer.valueOf(id));
-            WmThreadLocalUtil.setUser(wmUser);
-            log.info("wmTokenFilter设置用户信息到threadlocal中...");
-        });
-
+//        optional.ifPresent(id -> {
+//            WmUser wmUser = new WmUser();
+//            wmUser.setId(Integer.valueOf(id));
+//            WmThreadLocalUtil.setUser(wmUser);
+//            log.info("wmTokenFilter设置用户信息到threadlocal中...");
+//        });
+//        return true;
+        WmUser wmUser = new WmUser();
+        wmUser.setId(1102);
+        WmThreadLocalUtil.setUser(wmUser);
         return true;
     }
 
@@ -58,4 +65,5 @@ public class WmTokenInterceptor implements HandlerInterceptor {
         log.info("清理threadlocal...");
         WmThreadLocalUtil.clear();
     }
+
 }
