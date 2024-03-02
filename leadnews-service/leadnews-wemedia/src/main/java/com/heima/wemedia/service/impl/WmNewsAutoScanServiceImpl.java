@@ -33,6 +33,15 @@ public class WmNewsAutoScanServiceImpl implements WmNewsAutoScanService {
     @Autowired
     private WmNewsMapper wmNewsMapper;
 
+    @Autowired
+    private IArticleClient articleClient;
+
+    @Autowired
+    private WmChannelMapper wmChannelMapper;
+
+    @Autowired
+    private WmUserMapper wmUserMapper;
+
     /**
      * 自媒体文章审核
      *
@@ -61,7 +70,7 @@ public class WmNewsAutoScanServiceImpl implements WmNewsAutoScanService {
 //            boolean isImageScan =  handleImageScan((List<String>) textAndImages.get("images"),wmNews);
 //            if(!isImageScan)return;
 
-            //4.审核成功，保存app端的相关的文章数据
+            //4.审核成功，保存app端的相关的文章数据，使用feign调用
             ResponseResult responseResult = saveAppArticle(wmNews);
             if(!responseResult.getCode().equals(200)){
                 throw new RuntimeException("WmNewsAutoScanServiceImpl-文章审核，保存app端相关文章数据失败");
@@ -72,15 +81,6 @@ public class WmNewsAutoScanServiceImpl implements WmNewsAutoScanService {
 
         }
     }
-
-    @Autowired
-    private IArticleClient articleClient;
-
-    @Autowired
-    private WmChannelMapper wmChannelMapper;
-
-    @Autowired
-    private WmUserMapper wmUserMapper;
 
     /**
      * 保存app端相关的文章数据

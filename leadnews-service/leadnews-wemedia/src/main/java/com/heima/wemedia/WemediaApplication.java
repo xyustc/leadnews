@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.annotation.DbType;
 import com.baomidou.mybatisplus.extension.plugins.MybatisPlusInterceptor;
 import com.baomidou.mybatisplus.extension.plugins.inner.PaginationInnerInterceptor;
 import com.heima.apis.article.IArticleClient;
+import com.heima.apis.schedule.IScheduleClient;
 import org.mybatis.spring.annotation.MapperScan;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -15,7 +16,7 @@ import org.springframework.scheduling.annotation.EnableAsync;
 @SpringBootApplication
 @EnableDiscoveryClient
 @MapperScan("com.heima.wemedia.mapper")
-@EnableFeignClients(clients = {IArticleClient.class})
+@EnableFeignClients(clients = {IArticleClient.class, IScheduleClient.class})
 @EnableAsync    //开启异步调用
 public class WemediaApplication {
 
