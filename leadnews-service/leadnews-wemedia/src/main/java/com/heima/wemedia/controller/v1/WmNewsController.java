@@ -59,7 +59,7 @@ public class WmNewsController {
     @PostMapping("/down_or_up")
     @ApiOperation("文章上下架")
     public ResponseResult downOrUp(@RequestBody WmNewsDto dto){
-        System.out.println("downOrUp");
+        System.out.println("文章上下架");
         return wmNewsService.downOrUp(dto);
     }
 
