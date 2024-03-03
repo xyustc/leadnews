@@ -49,7 +49,7 @@
         order by aa.publish_time desc
         limit #{dto.size}
     </select>
-    <select id="findArticleListByLast5days" resultMap="resultMap">
+    <select id="findArticleListByLast5days" resultMap="ApArticleMap">
         SELECT
         aa.*
         FROM

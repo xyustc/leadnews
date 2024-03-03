@@ -40,6 +40,9 @@ public class WmNewsTaskServiceImpl  implements WmNewsTaskService {
         log.info("添加任务到延迟服务中----begin");
 
         Task task = new Task();
+        if (publishTime == null) {
+            publishTime = new Date();
+        }
         task.setExecuteTime(publishTime.getTime());
         task.setTaskType(TaskTypeEnum.NEWS_SCAN_TIME.getTaskType());
         task.setPriority(TaskTypeEnum.NEWS_SCAN_TIME.getPriority());
@@ -57,12 +60,12 @@ public class WmNewsTaskServiceImpl  implements WmNewsTaskService {
     /**
      * 消费延迟队列数据
      */
-    @Scheduled(fixedRate = 1000)    //每隔一秒执行一次
+//    @Scheduled(fixedRate = 1000)    //每隔一秒执行一次,已经使用XxlJob代替
     @Override
-    @SneakyThrows
+    @SneakyThrows   //lombok插件的注解，可以不用手动处理异常
     public void scanNewsByTask() {
 
-        log.info("文章审核---消费任务执行---begin---");
+//        log.info("文章审核---消费任务执行---begin---");
 
         //从延迟队列中获取任务，执行任务，一次只能获取一个任务
         ResponseResult responseResult = scheduleClient.poll(TaskTypeEnum.NEWS_SCAN_TIME.getTaskType(), TaskTypeEnum.NEWS_SCAN_TIME.getPriority());
@@ -75,7 +78,7 @@ public class WmNewsTaskServiceImpl  implements WmNewsTaskService {
             System.out.println(wmNews.getId()+"-----------");
             wmNewsAutoScanService.autoScanWmNews(wmNews.getId());
         }
-        log.info("文章审核---消费任务执行---end---");
+//        log.info("文章审核---消费任务执行---end---");
     }
 
 }

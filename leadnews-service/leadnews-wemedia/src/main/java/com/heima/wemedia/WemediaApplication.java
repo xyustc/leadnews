@@ -12,10 +12,12 @@ import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
 import org.springframework.cloud.openfeign.EnableFeignClients;
 import org.springframework.context.annotation.Bean;
 import org.springframework.scheduling.annotation.EnableAsync;
+import org.springframework.scheduling.annotation.EnableScheduling;
 
 @SpringBootApplication
 @EnableDiscoveryClient
 @MapperScan("com.heima.wemedia.mapper")
+//@EnableScheduling  //开启定时任务, 由于使用了xxl-job, 所以不需要开启
 @EnableFeignClients(clients = {IArticleClient.class, IScheduleClient.class})
 @EnableAsync    //开启异步调用
 public class WemediaApplication {
