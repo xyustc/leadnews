@@ -159,7 +159,7 @@ public class WmNewsServiceImpl  extends ServiceImpl<WmNewsMapper, WmNews> implem
         //4.不是草稿，保存文章封面图片与素材的关系，如果当前布局是自动，需要匹配封面图片
         saveRelativeInfoForCover(dto,wmNews,materials);
 
-        //审核文章
+        //审核文章,已将此行代码转移到消费延迟队列方法中: com.heima.wemedia.service.impl.WmNewsTaskServiceImpl.scanNewsByTask
         //        wmNewsAutoScanService.autoScanWmNews(wmNews.getId());
         wmNewsTaskService.addNewsToTask(wmNews.getId(),wmNews.getPublishTime());
 
