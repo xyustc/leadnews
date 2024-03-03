@@ -17,7 +17,6 @@
         <module>leadnews-gateway</module>
         <module>leadnews-test</module>
         <module>leadnews-basic</module>
-        <module>kafka-demo</module>
     </modules>
 
     <!-- 继承Spring boot工程 -->

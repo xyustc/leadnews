@@ -1,0 +1,11 @@
+server:
+  port: ${port:8881}  # 服务端口,设置成变量，可以在服务运行配置中使用Dserver.port=8882来修改端口
+
+
+xxl:
+  job:
+    admin:
+      addresses: http://192.168.200.130:8888/xxl-job-admin  # admin 地址
+    executor:
+      appname: xxl-job-executor-sample  # 执行器名称
+      port: ${executor.port:9999} # 执行器端口
