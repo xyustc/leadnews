@@ -21,4 +21,13 @@ public interface ApArticleService extends IService<ApArticle> {
      * @return  返回结果
      */
     ResponseResult saveArticle(ArticleDto dto) ;
+
+    /**
+     * 加载文章列表
+     * @param dto   首页文章加载参数
+     * @param type  1 加载更多   2 加载最新
+     * @param firstPage  true  是首页  false 非首页
+     * @return  文章列表
+     */
+    public ResponseResult load2(ArticleHomeDto dto,Short type,boolean firstPage);
 }
